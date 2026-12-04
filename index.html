@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Securing the Medical Imaging AI Pipeline | CBMS 2027 Special Track</title>
+  <meta name="description" content="Call for papers for the Special Track on attacks, defenses and integrity in medical imaging AI at IEEE CBMS 2027, Rome, 23–25 June 2027. Paper submission deadline: 20 January 2027.">
+  <meta name="theme-color" content="#0B2A4A">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Securing the Medical Imaging AI Pipeline: Attacks, Defenses and Integrity">
+  <meta property="og:description" content="Special Track at IEEE CBMS 2027, Rome, 23–25 June 2027. Paper submission deadline: 20 January 2027.">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B2A4A'/%3E%3Ccircle cx='16' cy='16' r='6.5' fill='%23CFE5F9'/%3E%3Cpath d='M6.5 12V6.5H12M25.5 12V6.5H20M6.5 20v5.5H12M25.5 20v5.5H20' fill='none' stroke='%23FFB020' stroke-width='2.5'/%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- ===== Navigation ===== -->
+  <header class="nav">
+    <div class="wrap nav__in">
+      <a class="brand" href="#top" aria-label="CBMS 2027 Special Track, back to top">
+        <svg class="brand__mark" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.5"/>
+          <path d="M3 8V3h5M21 8V3h-5M3 16v5h5M21 16v5h-5"/>
+        </svg>
+        <span>CBMS 2027 <span class="brand__sub">Special Track</span></span>
+      </a>
+      <nav aria-label="Page sections">
+        <ul class="nav__links">
+          <li><a href="#dates">Dates</a></li>
+          <li><a href="#call">Call for papers</a></li>
+          <li><a href="#topics">Topics</a></li>
+          <li><a href="#organizers">Organizers</a></li>
+          <li><a href="#committee">Committee</a></li>
+          <li><a class="nav__cta" href="#submission">How to submit</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ===== Hero ===== -->
+    <section class="hero">
+      <div class="wrap hero__in">
+        <div class="hero__text">
+          <p class="hero__label">Special Track at IEEE CBMS 2027</p>
+          <h1>
+            <span class="hero__title">Securing the Medical Imaging AI&nbsp;Pipeline<span class="sr-only">:</span></span>
+            <span class="hero__subtitle">Attacks, Defenses and Integrity</span>
+          </h1>
+          <p class="hero__where">
+            <span>40th IEEE International Symposium on Computer-Based Medical Systems</span>
+            <span>Rome, Italy, 23–25 June 2027</span>
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--solid" href="#call">Read the call for papers</a>
+            <a class="btn btn--line" href="#submission">How to submit</a>
+          </div>
+        </div>
+
+        <!-- The "film": a stylised scan on a radiology lightbox.
+             Its four corners carry the conference facts, like a DICOM viewer overlay. -->
+        <figure class="film">
+          <span class="film__clip film__clip--a" aria-hidden="true"></span>
+          <span class="film__clip film__clip--b" aria-hidden="true"></span>
+          <div class="film__sheet">
+            <ul class="film__meta" aria-hidden="true">
+              <li class="film__meta--tl">IEEE CBMS 2027<br>Special Track</li>
+              <li class="film__meta--tr">Rome, Italy<br>23–25 June 2027</li>
+              <li class="film__meta--bl">Submission deadline<br>20 January 2027</li>
+              <li class="film__meta--br">40th edition</li>
+            </ul>
+
+            <div class="film__scan">
+              <svg class="scan" viewBox="0 0 480 560" role="img" aria-labelledby="scanTitle scanDesc">
+                <title id="scanTitle">Illustration of an axial brain scan</title>
+                <desc id="scanDesc">A stylised brain slice. A small bright spot on one side is outlined and labelled as a manipulated region.</desc>
+                <defs>
+                  <!-- slightly irregular outlines -->
+                  <filter id="wobble" x="-10%" y="-10%" width="120%" height="120%">
+                    <feTurbulence type="fractalNoise" baseFrequency="0.016" numOctaves="2" seed="4" result="n"/>
+                    <feDisplacementMap in="SourceGraphic" in2="n" scale="14" xChannelSelector="R" yChannelSelector="G"/>
+                  </filter>
+                  <!-- folded boundary between grey and white matter -->
+                  <filter id="gyri" x="-20%" y="-20%" width="140%" height="140%">
+                    <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="9" result="n"/>
+                    <feDisplacementMap in="SourceGraphic" in2="n" scale="46" xChannelSelector="R" yChannelSelector="G"/>
+                    <feGaussianBlur stdDeviation="2.4"/>
+                  </filter>
+                  <!-- sulci: dark creases drawn from noise -->
+                  <filter id="sulci" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+                    <feTurbulence type="turbulence" baseFrequency="0.027 0.031" numOctaves="2" seed="23" result="noise"/>
+                    <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0.05  0 0 0 0 0.17  0 0 0 0 0.31  -13 0 0 0 1.55" result="creases"/>
+                    <feComposite in="creases" in2="SourceGraphic" operator="in"/>
+                    <feGaussianBlur stdDeviation="0.8"/>
+                  </filter>
+                  <!-- acquisition noise -->
+                  <filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+                    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="5" result="g"/>
+                    <feColorMatrix in="g" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1.4 0 0 0 -0.55"/>
+                    <feComposite in2="SourceGraphic" operator="in"/>
+                  </filter>
+                  <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2"/></filter>
+                  <radialGradient id="cortexZone">
+                    <stop offset="0.30" stop-color="#000" stop-opacity="0"/>
+                    <stop offset="0.72" stop-color="#000" stop-opacity="1"/>
+                  </radialGradient>
+                  <radialGradient id="greyMatter" cx="50%" cy="46%" r="62%">
+                    <stop offset="0" stop-color="#9CC4EA"/>
+                    <stop offset="1" stop-color="#6E9FD0"/>
+                  </radialGradient>
+                  <radialGradient id="lesionFill">
+                    <stop offset="0" stop-color="#FFFFFF"/>
+                    <stop offset="0.5" stop-color="#F4FAFF" stop-opacity="0.95"/>
+                    <stop offset="1" stop-color="#DCEEFF" stop-opacity="0"/>
+                  </radialGradient>
+                  <clipPath id="brainClip"><ellipse cx="240" cy="284" rx="172" ry="209"/></clipPath>
+                </defs>
+
+                <!-- scalp and skull -->
+                <ellipse cx="240" cy="282" rx="214" ry="254" fill="none" stroke="#CFE5F9" stroke-width="8" filter="url(#soft)" opacity="0.88"/>
+                <ellipse cx="240" cy="283" rx="192" ry="231" fill="none" stroke="#5E93C7" stroke-width="2" opacity="0.5"/>
+
+                <!-- brain: grey matter, white matter, deep nuclei, sulci, ventricles, midline, noise -->
+                <g filter="url(#wobble)">
+                  <ellipse cx="240" cy="284" rx="168" ry="205" fill="url(#greyMatter)"/>
+                </g>
+                <g clip-path="url(#brainClip)">
+                  <g filter="url(#gyri)"><ellipse cx="240" cy="286" rx="120" ry="158" fill="#3D72A9"/></g>
+                  <g fill="#7FAEDB" filter="url(#soft)" opacity="0.75">
+                    <ellipse cx="196" cy="296" rx="15" ry="27" transform="rotate(-12 196 296)"/>
+                    <ellipse cx="284" cy="296" rx="15" ry="27" transform="rotate(12 284 296)"/>
+                  </g>
+                  <ellipse cx="240" cy="284" rx="170" ry="207" fill="url(#cortexZone)" filter="url(#sulci)"/>
+                  <g fill="#081F38" filter="url(#soft)">
+                    <path d="M232 222c-13-17-33-10-34 14-1 22 10 38 13 60 2 15-3 28-7 40 14-8 25-24 28-46 3-24 4-49 0-68z"/>
+                    <path d="M248 222c13-17 33-10 34 14 1 22-10 38-13 60-2 15 3 28 7 40-14-8-25-24-28-46-3-24-4-49 0-68z"/>
+                  </g>
+                  <path d="M240 70v424" stroke="#081F38" stroke-width="3.5" opacity="0.75" filter="url(#wobble)"/>
+                  <ellipse cx="240" cy="284" rx="170" ry="207" fill="#fff" filter="url(#grain)" opacity="0.4"/>
+                </g>
+
+                <!-- the injected spot, and the flag a detector would put on it -->
+                <circle cx="318" cy="226" r="20" fill="url(#lesionFill)"/>
+                <path class="scan__box" d="M289 209v-12h12M347 209v-12h-12M289 243v12h12M347 243v12h-12" fill="none" stroke="#FFB020" stroke-width="3" stroke-linecap="square"/>
+                <g class="scan__label">
+                  <path d="M347 197L388 66H478" fill="none" stroke="#FFB020" stroke-width="1.5"/>
+                  <text x="478" y="36" text-anchor="end">manipulated</text>
+                  <text x="478" y="58" text-anchor="end">region</text>
+                </g>
+              </svg>
+              <span class="film__sweep" aria-hidden="true"></span>
+            </div>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===== Key dates ===== -->
+    <section class="dates" id="dates" aria-labelledby="dates-h">
+      <div class="wrap">
+        <h2 class="sr-only" id="dates-h">Key dates</h2>
+        <ol class="dates__line">
+          <li>
+            <time datetime="2027-01-20">20 January 2027</time>
+            <span>Paper submission deadline</span>
+          </li>
+          <li>
+            <time datetime="2027-03-05">5 March 2027</time>
+            <span>Notification of acceptance</span>
+          </li>
+          <li>
+            <time datetime="2027-03-15">15 March 2027</time>
+            <span>Camera-ready submission</span>
+          </li>
+          <li class="is-event">
+            <time datetime="2027-06-23">23–25 June 2027</time>
+            <span>IEEE CBMS 2027 in Rome</span>
+          </li>
+        </ol>
+        <p class="dates__note">
+          The track follows the main conference submission, notification and camera-ready deadlines,
+          as published on the <a href="https://2027.cbms-conference.org/">official CBMS 2027 website</a>.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== Call for papers ===== -->
+    <section class="section" id="call" aria-labelledby="call-h">
+      <div class="wrap rail">
+        <h2 id="call-h">Call for papers</h2>
+        <div class="rail__body prose">
+          <p class="lead">
+            How can we trust medical imaging AI when images can be manipulated, models can be
+            compromised, and synthetic data may introduce misleading anatomical or pathological features?
+          </p>
+          <p>
+            The Special Track “Securing the Medical Imaging AI Pipeline: Attacks, Defenses and Integrity”
+            at IEEE CBMS 2027 invites researchers in medical imaging, artificial intelligence and
+            cybersecurity to explore these questions. We welcome original methodological and
+            application-oriented contributions addressing the security and reliability of imaging systems,
+            from acquisition and reconstruction to automated analysis.
+          </p>
+          <p>
+            Topics include adversarial robustness, medical deepfake detection, protection of data and
+            models, secure federated learning, and validation of AI-generated medical images and synthetic
+            datasets. We also encourage contributions investigating how explainability, uncertainty
+            estimation and validation across clinical settings can help identify failures and support
+            trustworthy use. The track aims to connect advances in AI security with the specific challenges
+            of medical imaging and stimulate discussion of their implications for biomedical applications.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Scope and objectives ===== -->
+    <section class="section" id="scope" aria-labelledby="scope-h">
+      <div class="wrap rail">
+        <h2 id="scope-h">Scope and objectives</h2>
+        <div class="rail__body">
+          <div class="prose">
+            <p>
+              This Special Track investigates how medical imaging AI can remain secure and reliable when
+              data, models or learning pipelines are exposed to malicious manipulation and changing imaging
+              conditions. It brings cybersecurity into the evaluation of image-based diagnosis, segmentation
+              and quantitative analysis, with a focus on protecting data and model integrity while preserving
+              clinically relevant information.
+            </p>
+            <p>
+              The track welcomes methodological contributions and application-driven studies on adversarial
+              attacks and defences, medical deepfakes, data poisoning, model tampering and privacy risks.
+              Multimodal and federated imaging systems are of particular interest because their reliability
+              depends on heterogeneous data sources and distributed processing. Explainability, uncertainty
+              estimation and cross-site robustness remain central when they help characterize vulnerabilities,
+              detect failures or assess the effectiveness of security measures.
+            </p>
+          </div>
+
+          <h3 class="objectives__h">The track's objectives</h3>
+          <ul class="objectives">
+            <li><strong>Identify vulnerabilities</strong> and their consequences for medical imaging (acquisition, sampling and reconstruction) and medical image analysis.</li>
+            <li><strong>Develop and evaluate safeguards</strong> for data, models and communications.</li>
+            <li><strong>Encourage reproducible assessment</strong> under explicit threat models.</li>
+          </ul>
+
+          <div class="prose">
+            <p>
+              Contributions should distinguish malicious manipulation from ordinary scanner or protocol
+              variability and measure both security performance and impact on the underlying imaging task.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Topics ===== -->
+    <section class="section" id="topics" aria-labelledby="topics-h">
+      <div class="wrap">
+        <h2 id="topics-h">Topics of interest</h2>
+        <ul class="topics">
+          <li><strong>Adversarial attacks and defences</strong> for medical image classification, segmentation and multimodal analysis</li>
+          <li><strong>Medical deepfake detection</strong>, image tampering, data provenance and preservation of anatomy and pathology</li>
+          <li><strong>Data poisoning, backdoors, model tampering</strong> and integrity verification in medical imaging pipelines</li>
+          <li><strong>Secure and privacy-preserving federated imaging AI</strong>, including inference attacks and robust aggregation</li>
+          <li><strong>Cryptographic protection of imaging data and models</strong>, digital signatures and post-quantum approaches</li>
+          <li><strong>Data and model explainability, uncertainty and cross-site robustness</strong> for security assessment; reproducible threat models and benchmarks</li>
+          <li><strong>Validation of AI-generated medical images and synthetic datasets</strong>: anatomical fidelity, clinical plausibility, diversity, bias and utility for model training and evaluation, including validation on real-world data</li>
+          <li><strong>Green cybersecurity</strong> in clinical AI systems</li>
+          <li><strong>Emerging directions</strong> such as agentic AI and quantum-safe cryptography in medical imaging</li>
+          <li><strong>Security and robustness in AI-enabled medical devices</strong>, Internet of Medical Things and clinical infrastructure</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== Submission ===== -->
+    <section class="section section--film" id="submission" aria-labelledby="submission-h">
+      <div class="wrap">
+        <div class="sheet">
+          <div class="sheet__text">
+            <h2 id="submission-h">How to submit</h2>
+            <p>
+              Submissions must present original, unpublished work and follow the official CBMS 2027 author
+              guidelines. Papers must be submitted through the conference submission platform, selecting
+              this Special Track.
+            </p>
+            <p>
+              All submissions must be original and must not be under review elsewhere. All authors must
+              address the ethical aspects of their research, including whether appropriate institutional
+              approval has been obtained or why formal approval is not applicable.
+            </p>
+            <p>
+              All submissions will undergo peer review according to the conference's scientific standards.
+            </p>
+          </div>
+
+          <div class="sheet__facts">
+            <dl class="facts">
+              <div>
+                <dt>Deadline</dt>
+                <dd><time datetime="2027-01-20">20 January 2027</time></dd>
+              </div>
+              <div>
+                <dt>Template</dt>
+                <dd>IEEE two-column conference template, in LaTeX or Microsoft Word</dd>
+              </div>
+              <div>
+                <dt>Length</dt>
+                <dd>Up to 6 pages for a Regular Paper</dd>
+              </div>
+              <div>
+                <dt>Where</dt>
+                <dd>The CBMS 2027 submission platform. Select this Special Track when you submit.</dd>
+              </div>
+            </dl>
+            <div class="sheet__actions">
+              <a class="btn btn--amber" href="https://www.ieee.org/conferences/publishing/templates.html">Get the IEEE template</a>
+              <a class="btn btn--ghost" href="https://2027.cbms-conference.org/">Visit the CBMS 2027 website</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Organizers ===== -->
+    <section class="section" id="organizers" aria-labelledby="organizers-h">
+      <div class="wrap">
+        <h2 id="organizers-h">Organizers</h2>
+        <!-- Photos are square JPGs in img/ (400x400). To add a person without a photo yet, use
+             <span class="person__mono" aria-hidden="true">AB</span> (their initials) in place of the <img>. -->
+        <ul class="people">
+
+          <li class="person">
+            <div class="person__id">
+              <img class="person__photo" src="img/matteo-polsinelli.jpg" alt="Portrait of Matteo Polsinelli" width="400" height="400" loading="lazy" decoding="async">
+              <div>
+                <h3>Matteo Polsinelli</h3>
+                <p class="person__role">Lead organizer</p>
+                <p class="person__aff">Università degli Studi Internazionali di Roma (UNINT), Italy</p>
+                <p class="person__mail"><a href="mailto:matteo.polsinelli@unint.eu">matteo.polsinelli@unint.eu</a></p>
+              </div>
+            </div>
+            <p class="person__bio">
+              Matteo Polsinelli is a tenure-track researcher at UNINT with a PhD in Health and Environmental
+              Sciences from the University of L'Aquila. His research connects multimodal medical imaging and
+              explainable AI with synthetic image detection, post-quantum model authentication and secure
+              federated learning. He was lead contact for the CBMS 2023 Special Track “AI for Medical Imaging:
+              from the Research Laboratories to the Clinical Practice” and serves on the CBMS Steering
+              Committee as Financial Chair.
+            </p>
+          </li>
+
+          <li class="person">
+            <div class="person__id">
+              <img class="person__photo" src="img/snigdha-sen.jpg" alt="Portrait of Snigdha Sen" width="400" height="400" loading="lazy" decoding="async">
+              <div>
+                <h3>Dr. Snigdha Sen</h3>
+                <p class="person__role">Lead organizer</p>
+                <p class="person__aff">Manipal Institute of Technology Bengaluru, India</p>
+                <p class="person__mail"><a href="mailto:snigdha.sen@manipal.edu">snigdha.sen@manipal.edu</a></p>
+              </div>
+            </div>
+            <p class="person__bio">
+              Snigdha Sen is a Senior Assistant Professor at Manipal Institute of Technology Bengaluru. She
+              has over 15 years of teaching experience with research covering astroinformatics, explainable
+              AI, computer vision, big data and applied AI. She has 47 Scopus-indexed publications and 2
+              published patents, and is currently guiding 4 doctoral scholars. She has delivered invited
+              talks at institutions including IUCAA Pune and ISRO ISTRAC, serves on the editorial boards of
+              The Visual Computer and Frontiers in Big Data, and is a life member of the Computer Society
+              of India.
+            </p>
+          </li>
+
+          <li class="person">
+            <div class="person__id">
+              <img class="person__photo" src="img/giuseppe-placidi.jpg" alt="Portrait of Giuseppe Placidi" width="400" height="400" loading="lazy" decoding="async">
+              <div>
+                <h3>Giuseppe Placidi</h3>
+                <p class="person__role">Co-organizer</p>
+                <p class="person__aff">University of L'Aquila, Italy</p>
+                <p class="person__mail"><a href="mailto:giuseppe.placidi@univaq.it">giuseppe.placidi@univaq.it</a></p>
+              </div>
+            </div>
+            <p class="person__bio">
+              Giuseppe Placidi is an Associate Professor of Computer Science at the MeSVA Department and holds
+              a PhD in Medical Imaging (Medical Physics) from the University of L'Aquila. He founded A2VI-Lab
+              in 2005 and leads its research activities. His expertise spans medical imaging, computer vision,
+              pattern recognition and artificial intelligence, including sparse sampling, image reconstruction,
+              compression and interpretation. His research contributions include MRI-based multiple sclerosis
+              analysis, deep learning for chest CT, EEG artifact recognition and brain–computer interfaces.
+              He has also investigated ethical issues associated with the adoption of AI in medical imaging.
+            </p>
+          </li>
+
+          <li class="person">
+            <div class="person__id">
+              <img class="person__photo" src="img/michele-nappi.jpg" alt="Portrait of Michele Nappi" width="400" height="400" loading="lazy" decoding="async">
+              <div>
+                <h3>Michele Nappi</h3>
+                <p class="person__role">Co-organizer</p>
+                <p class="person__aff">University of Salerno, Italy</p>
+                <p class="person__mail"><a href="mailto:mnappi@unisa.it">mnappi@unisa.it</a></p>
+              </div>
+            </div>
+            <p class="person__bio">
+              Michele Nappi is a Full Professor and scientific head of the Context Aware Security Analytics
+              Laboratory (CASA Lab). His research includes artificial intelligence, biometrics, computer
+              vision, image processing and pattern recognition. He has authored over 300 publications and is
+              an IEEE Senior Member. He is Co-Editor-in-Chief of Image and Vision Computing, Section Editor
+              for Imaging Informatics at IEEE Journal of Biomedical and Health Informatics, and Section Editor
+              for Medical Imaging and Medical Applications of Multimedia at Multimedia Tools and Applications.
+              He chaired the Italian Chapter of the IEEE Biometrics Council from 2015 to 2017.
+            </p>
+          </li>
+
+          <li class="person">
+            <div class="person__id">
+              <img class="person__photo" src="img/shreya-banerjee.jpg" alt="Portrait of Shreya Banerjee" width="400" height="400" loading="lazy" decoding="async">
+              <div>
+                <h3>Dr. Shreya Banerjee</h3>
+                <p class="person__role">Co-organizer</p>
+                <p class="person__aff">Manipal Institute of Technology Bengaluru, India</p>
+                <p class="person__mail"><a href="mailto:shreya.banerjee@manipal.edu">shreya.banerjee@manipal.edu</a></p>
+              </div>
+            </div>
+            <p class="person__bio">
+              Shreya Banerjee is an Associate Professor at Manipal Institute of Technology Bengaluru,
+              Karnataka, India. She has over twelve years of teaching and research experience. Her research
+              interests include symbolic AI, ontology, knowledge representation and software engineering.
+              She is an author and co-author of several publications in numerous refereed journals and
+              conference proceedings. She has served as a technical program committee member of several
+              international conferences.
+            </p>
+          </li>
+
+          <li class="person">
+            <div class="person__id">
+              <img class="person__photo" src="img/jayita-saha.jpg" alt="Portrait of Jayita Saha" width="400" height="400" loading="lazy" decoding="async">
+              <div>
+                <h3>Dr. Jayita Saha</h3>
+                <p class="person__role">Co-organizer</p>
+                <p class="person__aff">Manipal Institute of Technology Bengaluru, MAHE, India</p>
+                <p class="person__mail"><a href="mailto:jayita.saha@manipal.edu">jayita.saha@manipal.edu</a></p>
+              </div>
+            </div>
+            <p class="person__bio">
+              Jayita Saha is an academician and researcher with more than ten years of experience spanning
+              teaching, research, industry, and academic leadership. She currently serves as an Associate
+              Professor at Manipal Institute of Technology Bengaluru, MAHE, Manipal, India. She completed her
+              B.Tech in Computer Science and Engineering at WBUT (MAKAUT), and her M.Tech and PhD at Jadavpur
+              University. Her research interests include machine learning, deep learning, NLP, context-aware
+              monitoring, crowdsourcing and IoT. She was awarded two Indian National Scholarships during her
+              PhD. She is a member of IEEE.
+            </p>
+          </li>
+
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== Program Committee ===== -->
+    <section class="section" id="committee" aria-labelledby="committee-h">
+      <div class="wrap">
+        <h2 id="committee-h">Program Committee</h2>
+        <ul class="committee">
+          <li><strong>Daniele Lozzi</strong><span>University of L'Aquila, Italy</span><small>Postdoctoral Researcher</small></li>
+          <li><strong>Chiara Pero</strong><span>Link Campus University, Italy</span><small>Tenure-Track Researcher</small></li>
+          <li><strong>Carmen Bisogni</strong><span>University of Salerno, Italy</span><small>Tenure-Track Researcher</small></li>
+          <li><strong>Lucia Cascone</strong><span>University of Salerno, Italy</span><small>Postdoctoral Researcher</small></li>
+          <li><strong>Lucia Cimmino</strong><span>Pegaso University, Italy</span><small>Tenure-Track Researcher</small></li>
+          <li><strong>Matteo Spezialetti</strong><span>University of L'Aquila, Italy</span><small>Postdoctoral Researcher</small></li>
+          <li><strong>Marco Romano</strong><span>Università degli Studi Internazionali di Roma, Italy</span><small>Associate Professor</small></li>
+          <li><strong>Fabio Narducci</strong><span>University of Salerno, Italy</span><small>Associate Professor</small></li>
+          <li><strong>Prof. Phaneendra K. Yalavarthy</strong><span>Indian Institute of Science (IISc), Bengaluru, India</span><small>Professor</small></li>
+          <li><strong>Prof. Jayanthi Sivaswamy</strong><span>IIIT Hyderabad, India</span><small>Professor</small></li>
+          <li><strong>Prof. Ganapathy Krishnamurthi</strong><span>IIT Madras, India</span><small>Professor</small></li>
+          <li><strong>Prof. Chandra Sekhar Seelamantula</strong><span>Indian Institute of Science (IISc), Bengaluru, India</span><small>Professor</small></li>
+          <li><strong>Prof. Daniel Rueckert</strong><span>Technical University of Munich, Germany, and Imperial College London, UK</span><small>Professor</small></li>
+          <li><strong>Prof. Alejandro Frangi</strong><span>University of Manchester, UK</span><small>Professor</small></li>
+          <li><strong>Dr. Narinder Singh Punn</strong><span>ABV-IIITM Gwalior, India</span><small>Assistant Professor</small></li>
+          <li><strong>Prof. Krishna Pratap Singh</strong><span>IIIT Allahabad, India</span><small>Professor</small></li>
+          <li><strong>Prof. Pavan Chakraborty</strong><span>IIIT Allahabad, India</span><small>Professor</small></li>
+          <li><strong>Prof. Sonali Agarwal</strong><span>IIIT Allahabad, India</span><small>Professor</small></li>
+          <li><strong>Dr. Anirban Sarkar</strong><span>National Institute of Technology Durgapur, India</span><small>Associate Professor</small></li>
+          <li><strong>Dr. Narayan C Debnath</strong><span>Eastern International University, Binh Duong, Vietnam</span><small>Professor</small></li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <div class="wrap footer__in">
+      <div class="footer__about">
+        <p class="footer__title">Securing the Medical Imaging AI Pipeline: Attacks, Defenses and Integrity</p>
+        <p>
+          Special Track at the 40th IEEE International Symposium on Computer-Based Medical Systems
+          (CBMS 2027), Rome, Italy, 23–25 June 2027.
+        </p>
+      </div>
+      <div class="footer__contact">
+        <p class="footer__h">Questions about the track</p>
+        <p><a href="mailto:matteo.polsinelli@unint.eu">matteo.polsinelli@unint.eu</a></p>
+      </div>
+      <div class="footer__links">
+        <p class="footer__h">Useful links</p>
+        <ul>
+          <li><a href="https://2027.cbms-conference.org/">CBMS 2027 website</a></li>
+          <li><a href="https://2027.cbms-conference.org/call-for-papers">CBMS 2027 call for papers</a></li>
+          <li><a href="https://www.ieee.org/conferences/publishing/templates.html">IEEE conference templates</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
